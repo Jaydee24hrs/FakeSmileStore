@@ -1033,7 +1033,7 @@ Object.keys(PRICE_OVERRIDE).forEach((id) => {
    ===================================================================== */
 const SOLD_OUT_IDS = new Set([
     'sunset-brick-hoodie', 'cloud-brick-hoodie', 'midnight-brick-hoodie',
-    'crimson-court-jersey', 'onyx-gold-jersey', 'twin-faces-tank', 'cream-faces-tank',
+    'crimson-court-jersey', 'onyx-gold-jersey',
     'forest-two-tone-long-sleeve', 'onyx-two-tone-long-sleeve', 'steel-brick-hoodie',
     'forest-court-jersey', 'cloud-court-jersey', 'sunset-court-jersey',
     'ivory-two-tone-long-sleeve', 'shadow-crest-hoodie', 'heather-crest-hoodie',
