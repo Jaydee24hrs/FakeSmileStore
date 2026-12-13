@@ -215,7 +215,10 @@
     border: none;
     box-shadow: none;
     padding: 0;
-    overflow: visible;
+    /* Deliberately NOT overflow:visible — the badge (top:0) stays fully
+       inside this box either way, and keeping overflow:hidden clips the
+       ambient glow to its own card so it can't bleed down into the grid
+       row below and visually blend with the next product's badge/info. */
 }
 .shop-card .product-glass::before,
 .shop-card .product-glass::after {
@@ -244,6 +247,10 @@
     top: 0;
     right: 4px;
 }
+
+/* Extra breathing room between rows now that there's no card background
+   to visually separate one product from the next. */
+.shop-grid { row-gap: 56px; }
 
 /* ============================================= */
 /* === EMPTY STATE ============================= */
