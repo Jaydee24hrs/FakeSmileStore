@@ -2,37 +2,6 @@
 /* === BASE SCRIPT (shared by every page) ====== */
 /* ============================================= */
 
-// ===== LIGHT / DARK THEME TOGGLE =====
-// Dark is the brand default; light is opt-in and remembered. The actual
-// flash-of-wrong-theme prevention happens earlier, via a tiny inline
-// <script> in <head> (before any CSS loads) that reads the same
-// localStorage key and sets the attribute synchronously — this just wires
-// up the button click and keeps both in sync.
-(function () {
-    const root = document.documentElement;
-    const STORAGE_KEY = 'fs-theme';
-
-    function currentTheme() {
-        return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-    }
-    function applyTheme(theme) {
-        if (theme === 'light') root.setAttribute('data-theme', 'light');
-        else root.removeAttribute('data-theme');
-        document.querySelectorAll('.theme-toggle').forEach((btn) => {
-            btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-        });
-    }
-    applyTheme(currentTheme()); // syncs the toggle's aria-label with whatever the inline head script already set
-
-    document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.theme-toggle');
-        if (!btn) return;
-        const next = currentTheme() === 'light' ? 'dark' : 'light';
-        applyTheme(next);
-        try { localStorage.setItem(STORAGE_KEY, next); } catch (_) {}
-    });
-})();
-
 // ===== SITE ROOT (pages that live in a sub-folder) =====
 // Static product pages are served from /products/<id>, one level below the
 // root. Those pages declare <html data-root="../"> so every site-relative path
