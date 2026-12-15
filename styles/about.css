@@ -9,46 +9,46 @@
 /* Story */
 .about-story {
     position: relative;
-    max-width: 1300px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 100px 40px;
+    padding: 52px 32px;
     display: grid;
     grid-template-columns: 1.1fr 1fr;
-    gap: 70px;
+    gap: 44px;
     align-items: center;
 }
 
 .about-story-text p {
-    font-size: 16px;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.65;
     color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 18px;
-    max-width: 540px;
+    margin-bottom: 12px;
+    max-width: 500px;
 }
 
 /* "Real brand" disambiguation block */
 .about-real {
     position: relative;
-    max-width: 540px;
-    margin: 26px 0 8px;
-    padding: 22px 24px;
-    border-radius: 18px;
+    max-width: 500px;
+    margin: 16px 0 6px;
+    padding: 16px 18px;
+    border-radius: 14px;
     background:
         radial-gradient(ellipse at 0% 0%, rgba(0, 217, 87, 0.16), transparent 60%),
         linear-gradient(160deg, rgba(255,255,255,0.03) 0%, rgba(0,60,30,0.2) 100%);
     border: 1px solid rgba(0, 217, 87, 0.32);
     backdrop-filter: blur(14px);
-    scroll-margin-top: 110px;
+    scroll-margin-top: 90px;
 }
 
 .about-real-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    margin-bottom: 12px;
+    gap: 7px;
+    padding: 5px 10px;
+    margin-bottom: 9px;
     border-radius: 50px;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -58,10 +58,10 @@
 }
 
 .about-real p {
-    font-size: 14.5px;
-    line-height: 1.7;
+    font-size: 13px;
+    line-height: 1.6;
     color: rgba(255, 255, 255, 0.75);
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     max-width: none;
 }
 
@@ -72,7 +72,7 @@
     flex-wrap: wrap;
     gap: 6px 14px;
     margin: 0 !important;
-    font-size: 12px !important;
+    font-size: 11px !important;
     letter-spacing: 0.3px;
     color: rgba(255, 255, 255, 0.5) !important;
 }
@@ -87,14 +87,14 @@
 .about-story-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-top: 36px;
-    max-width: 540px;
+    gap: 10px;
+    margin-top: 20px;
+    max-width: 500px;
 }
 
 .stat-item {
-    padding: 18px 14px;
-    border-radius: 16px;
+    padding: 12px 8px;
+    border-radius: 12px;
     background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(0,60,30,0.18) 100%);
     border: 1px solid rgba(0, 217, 87, 0.18);
     backdrop-filter: blur(12px);
@@ -109,20 +109,20 @@
 
 .stat-item strong {
     display: block;
-    font-size: clamp(20px, 2vw, 26px);
+    font-size: clamp(17px, 1.6vw, 20px);
     font-weight: 800;
     background: linear-gradient(135deg, #00ff7a 0%, #00b347 100%);
     -webkit-background-clip: text;
             background-clip: text;
     color: transparent;
     line-height: 1;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
 }
 
 .stat-item span {
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 600;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.55);
 }
@@ -130,7 +130,10 @@
 .about-story-figure {
     position: relative;
     aspect-ratio: 4/5;
-    border-radius: 28px;
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
+    border-radius: 20px;
     overflow: hidden;
     border: 1px solid rgba(0, 217, 87, 0.22);
     box-shadow:
@@ -175,30 +178,30 @@
     position: absolute;
     z-index: 4;
     color: #00ff7a;
-    font-size: 22px;
+    font-size: 16px;
     text-shadow: 0 0 14px rgba(0, 255, 122, 0.85);
     animation: sparkleTwinkle 3s ease-in-out infinite;
 }
 .spark-a { top: 8%; right: 10%; }
-.spark-b { bottom: 14%; left: 6%; font-size: 16px; animation-delay: 1.5s; }
+.spark-b { bottom: 14%; left: 6%; font-size: 12px; animation-delay: 1.5s; }
 
 .story-chip {
     position: absolute;
-    bottom: 22px;
-    left: 22px;
+    bottom: 14px;
+    left: 14px;
     z-index: 5;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
+    gap: 7px;
+    padding: 7px 12px;
     border-radius: 50px;
     background: rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(20px);
     border: 1px solid rgba(0, 217, 87, 0.32);
     color: #fff;
-    font-size: 12px;
+    font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
 }
 
@@ -213,24 +216,24 @@
 /* Pillars */
 .about-pillars {
     position: relative;
-    max-width: 1300px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 80px 40px;
+    padding: 40px 32px;
 }
 
-.pillars-header { text-align: center; margin-bottom: 60px; }
+.pillars-header { text-align: center; margin-bottom: 28px; }
 .pillars-header .section-title { max-width: 720px; margin: 0 auto; }
 
 .pillars-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 16px;
 }
 
 .pillar-card {
     position: relative;
-    padding: 36px 30px;
-    border-radius: 24px;
+    padding: 22px 20px;
+    border-radius: 18px;
     background: linear-gradient(160deg,
         rgba(20, 60, 50, 0.18) 0%,
         rgba(0, 0, 0, 0.45) 100%);
@@ -245,9 +248,9 @@
 .pillar-card::before {
     content: attr(data-num);
     position: absolute;
-    top: 18px;
-    right: 20px;
-    font-size: 14px;
+    top: 14px;
+    right: 16px;
+    font-size: 12px;
     font-weight: 800;
     color: rgba(0, 217, 87, 0.6);
     letter-spacing: 2px;
@@ -263,9 +266,9 @@
 
 .pillar-glow {
     position: absolute;
-    width: 240px;
-    height: 240px;
-    bottom: -120px;
+    width: 180px;
+    height: 180px;
+    bottom: -90px;
     right: -80px;
     background: radial-gradient(circle, rgba(0, 217, 87, 0.4), transparent 60%);
     filter: blur(40px);
@@ -277,48 +280,48 @@
 .pillar-card:hover .pillar-glow { opacity: 1; }
 
 .pillar-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
     background: linear-gradient(135deg, #00ff7a 0%, #00b347 100%);
     color: #001d0c;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 24px rgba(0, 217, 87, 0.4);
-    margin-bottom: 22px;
+    box-shadow: 0 8px 18px rgba(0, 217, 87, 0.4);
+    margin-bottom: 14px;
 }
 
 .pillar-card h3 {
-    font-size: 19px;
+    font-size: 16px;
     font-weight: 800;
     color: #fff;
     letter-spacing: -0.3px;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .pillar-card p {
-    font-size: 14px;
-    line-height: 1.65;
+    font-size: 13px;
+    line-height: 1.55;
     color: rgba(255, 255, 255, 0.65);
 }
 
 /* Crafted */
 .about-crafted {
     position: relative;
-    max-width: 1300px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 80px 40px;
+    padding: 32px 32px;
 }
 
 .crafted-card {
     position: relative;
     display: grid;
     grid-template-columns: 1.1fr 1fr;
-    gap: 60px;
+    gap: 36px;
     align-items: center;
-    padding: 60px;
-    border-radius: 32px;
+    padding: 34px;
+    border-radius: 22px;
     background:
         linear-gradient(135deg, rgba(20,60,50,0.45) 0%, rgba(10,30,25,0.65) 50%, rgba(20,60,50,0.45) 100%);
     backdrop-filter: blur(28px) saturate(180%);
@@ -344,17 +347,20 @@
 .crafted-text { position: relative; z-index: 2; }
 
 .crafted-text p {
-    font-size: 16px;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.65;
     color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 28px;
-    max-width: 480px;
+    margin-bottom: 18px;
+    max-width: 440px;
 }
 
 .crafted-figure {
     position: relative;
     aspect-ratio: 1;
-    border-radius: 24px;
+    width: 100%;
+    max-width: 320px;
+    justify-self: center;
+    border-radius: 16px;
     overflow: hidden;
     border: 1px solid rgba(0, 217, 87, 0.22);
     z-index: 2;
@@ -400,17 +406,17 @@
 /* Final CTA */
 .about-final-cta {
     position: relative;
-    max-width: 1300px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 60px 40px 120px;
+    padding: 24px 32px 60px;
 }
 
 .about-final-card {
     position: relative;
     overflow: hidden;
     text-align: center;
-    padding: 80px 40px;
-    border-radius: 30px;
+    padding: 44px 28px;
+    border-radius: 22px;
     background:
         radial-gradient(ellipse at 50% 0%, rgba(0, 217, 87, 0.22), transparent 60%),
         linear-gradient(135deg, rgba(20,60,50,0.55) 0%, rgba(10,30,25,0.7) 100%);
@@ -441,40 +447,60 @@
 }
 
 .final-title {
-    font-size: clamp(36px, 5vw, 60px);
+    font-size: clamp(24px, 3.2vw, 38px);
     font-weight: 800;
     color: #fff;
-    line-height: 1.05;
-    letter-spacing: -1.5px;
-    margin-bottom: 14px;
+    line-height: 1.08;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
 }
 
 .final-sub {
-    font-size: 16px;
+    font-size: 14px;
     color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 32px;
+    margin-bottom: 20px;
 }
 
 .final-actions {
     display: inline-flex;
-    gap: 16px;
+    gap: 10px;
     flex-wrap: wrap;
     justify-content: center;
 }
 
 /* About responsive */
 @media (max-width: 980px) {
-    .about-story { grid-template-columns: 1fr; gap: 40px; }
-    .about-story-stats { grid-template-columns: repeat(2, 1fr); }
-    .pillars-grid { grid-template-columns: 1fr; }
-    .crafted-card { grid-template-columns: 1fr; gap: 40px; padding: 40px; }
+    .about-story { grid-template-columns: 1fr; gap: 24px; }
+    .about-story-stats { grid-template-columns: repeat(4, 1fr); max-width: none; }
+    .pillars-grid { grid-template-columns: 1fr; gap: 12px; }
+    .crafted-card { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+    .about-story-text p, .about-real { max-width: none; }
+    .crafted-text p { max-width: none; }
 }
 
 @media (max-width: 720px) {
-    .about-story { padding: 60px 20px; }
-    .about-pillars { padding: 60px 20px; }
-    .about-crafted { padding: 40px 20px; }
-    .about-final-cta { padding: 40px 20px 80px; }
-    .about-final-card { padding: 50px 24px; }
+    .about-story { padding: 28px 16px; }
+    .about-pillars { padding: 28px 16px; }
+    .pillars-header { margin-bottom: 18px; }
+    .about-crafted { padding: 20px 16px; }
+    .about-final-cta { padding: 16px 16px 44px; }
+    .about-final-card { padding: 30px 18px; border-radius: 18px; }
+    .about-story-text p { font-size: 13px; line-height: 1.6; margin-bottom: 10px; }
+    .about-real { padding: 14px 14px; margin-top: 12px; }
+    .about-real p { font-size: 12.5px; }
+    .about-story-stats { gap: 6px; margin-top: 16px; }
+    .stat-item { padding: 10px 4px; border-radius: 10px; }
+    .stat-item strong { font-size: 16px; }
+    .stat-item span { font-size: 7.5px; letter-spacing: 0.6px; }
+    .about-story-figure { max-width: 290px; border-radius: 16px; }
+    .story-chip { bottom: 10px; left: 10px; padding: 6px 10px; font-size: 9.5px; }
+    .pillar-card { padding: 18px 16px; border-radius: 16px; }
+    .pillar-icon { width: 38px; height: 38px; margin-bottom: 10px; }
+    .pillar-card h3 { font-size: 15px; }
+    .pillar-card p { font-size: 12.5px; }
+    .crafted-card { padding: 18px 16px; gap: 18px; border-radius: 18px; }
+    .crafted-text p { font-size: 13px; margin-bottom: 14px; }
+    .crafted-figure { max-width: 240px; }
+    .final-title { font-size: 22px; }
+    .final-sub { font-size: 13px; margin-bottom: 16px; }
 }
-

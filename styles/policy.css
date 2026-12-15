@@ -2,6 +2,7 @@
 /* ===== SUPPORT / LEGAL PAGES (policy.css) ====== */
 /* faq · shipping · returns · size-guide · privacy · */
 /* terms · cookies — shared layout + components.   */
+/* Compact scale: matches the product page / shared hero. */
 /* ============================================= */
 
 .page-policy { background: #050505; }
@@ -10,29 +11,29 @@
 /* ===== Two-column shell: sticky TOC + article ===== */
 .policy {
     position: relative;
-    max-width: 1200px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 70px 40px 120px;
+    padding: 36px 32px 64px;
     display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
-    gap: 48px;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
 }
 
 .policy-side {
     position: sticky;
-    top: 110px;
+    top: 90px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 12px;
 }
 
 .policy-toc {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 20px 18px;
-    border-radius: 20px;
+    gap: 2px;
+    padding: 14px 12px;
+    border-radius: 16px;
     background: linear-gradient(160deg, rgba(255,255,255,0.04) 0%, rgba(0,60,30,0.16) 100%);
     border: 1px solid rgba(0, 217, 87, 0.18);
     backdrop-filter: blur(14px);
@@ -40,19 +41,19 @@
 }
 
 .policy-toc-title {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
-    letter-spacing: 2.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: #00ff7a;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .policy-toc a {
     display: block;
-    padding: 9px 12px;
-    border-radius: 10px;
-    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.6);
     text-decoration: none;
@@ -63,12 +64,12 @@
 .policy-toc a.is-active {
     color: #fff;
     background: rgba(0, 217, 87, 0.1);
-    padding-left: 16px;
+    padding-left: 13px;
 }
 
 .policy-help {
-    padding: 20px 18px;
-    border-radius: 20px;
+    padding: 14px 14px;
+    border-radius: 16px;
     background:
         radial-gradient(ellipse at 20% 0%, rgba(0, 217, 87, 0.22), transparent 60%),
         linear-gradient(160deg, rgba(20,60,50,0.4) 0%, rgba(10,30,25,0.6) 100%);
@@ -77,50 +78,50 @@
 
 .policy-help strong {
     display: block;
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 800;
     color: #fff;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .policy-help p {
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 12px;
+    line-height: 1.55;
     color: rgba(255, 255, 255, 0.65);
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 
 .policy-help .page-btn {
     width: 100%;
-    padding: 12px 18px;
-    font-size: 13px;
+    padding: 9px 14px;
+    font-size: 12px;
 }
 
-.policy-help .page-btn + .page-btn { margin-top: 8px; }
+.policy-help .page-btn + .page-btn { margin-top: 6px; }
 
 /* ===== Article ===== */
 .policy-body {
     min-width: 0;
-    padding: 48px 52px;
-    border-radius: 28px;
+    padding: 28px 32px;
+    border-radius: 20px;
     background: linear-gradient(160deg, rgba(255,255,255,0.035) 0%, rgba(0,60,30,0.14) 100%);
     border: 1px solid rgba(0, 217, 87, 0.16);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255,255,255,0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255,255,255,0.08);
 }
 
 .policy-related {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 28px;
+    gap: 6px;
+    margin-bottom: 18px;
 }
 
 .policy-related a {
-    padding: 7px 14px;
+    padding: 5px 11px;
     border-radius: 50px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.3px;
     color: rgba(255, 255, 255, 0.65);
@@ -138,61 +139,61 @@
 }
 
 .policy-updated {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 1px;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.4);
-    margin-bottom: 28px;
+    margin-bottom: 16px;
 }
 
 .policy-intro {
-    font-size: 17px;
-    line-height: 1.75;
+    font-size: 14.5px;
+    line-height: 1.65;
     color: rgba(255, 255, 255, 0.78);
-    margin-bottom: 36px;
+    margin-bottom: 22px;
 }
 
 .policy-body section {
-    scroll-margin-top: 110px;
-    padding-top: 8px;
-    margin-bottom: 44px;
+    scroll-margin-top: 90px;
+    padding-top: 4px;
+    margin-bottom: 28px;
 }
 
 .policy-body section:last-child { margin-bottom: 0; }
 
 .policy-body h2 {
-    font-size: clamp(22px, 2.4vw, 28px);
+    font-size: clamp(17px, 1.7vw, 20px);
     font-weight: 800;
     color: #fff;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.3px;
     line-height: 1.2;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
     border-bottom: 1px solid rgba(0, 217, 87, 0.18);
 }
 
 .policy-body h3 {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
     color: #fff;
-    margin: 22px 0 10px;
+    margin: 14px 0 6px;
 }
 
 .policy-body p,
 .policy-body li {
-    font-size: 15px;
-    line-height: 1.75;
+    font-size: 13.5px;
+    line-height: 1.62;
     color: rgba(255, 255, 255, 0.7);
 }
 
-.policy-body p { margin-bottom: 14px; }
+.policy-body p { margin-bottom: 10px; }
 
 .policy-body ul,
 .policy-body ol {
-    margin: 0 0 16px 22px;
+    margin: 0 0 12px 20px;
 }
 
-.policy-body li { margin-bottom: 8px; }
+.policy-body li { margin-bottom: 5px; }
 .policy-body li::marker { color: #00d957; }
 
 .policy-body a {
@@ -209,11 +210,11 @@
 /* Callout */
 .policy-note {
     display: flex;
-    gap: 14px;
+    gap: 10px;
     align-items: flex-start;
-    padding: 18px 20px;
-    margin: 18px 0 22px;
-    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 12px 0 16px;
+    border-radius: 12px;
     background: rgba(0, 217, 87, 0.07);
     border: 1px solid rgba(0, 217, 87, 0.3);
 }
@@ -221,12 +222,12 @@
 .policy-note svg {
     flex-shrink: 0;
     color: #00ff7a;
-    margin-top: 3px;
+    margin-top: 2px;
 }
 
 .policy-note p {
     margin: 0;
-    font-size: 14px;
+    font-size: 12.5px;
     color: rgba(255, 255, 255, 0.78);
 }
 
@@ -240,23 +241,23 @@
 .policy-facts {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin: 4px 0 28px;
+    gap: 10px;
+    margin: 2px 0 18px;
 }
 
 .policy-fact {
-    padding: 18px 16px;
-    border-radius: 16px;
+    padding: 12px 12px;
+    border-radius: 12px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(0, 217, 87, 0.18);
 }
 
 .policy-fact strong {
     display: block;
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 800;
     line-height: 1.1;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     background: linear-gradient(135deg, #00ff7a 0%, #00b347 100%);
     -webkit-background-clip: text;
             background-clip: text;
@@ -264,9 +265,9 @@
 }
 
 .policy-fact span {
-    font-size: 12px;
+    font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.5);
 }
@@ -274,31 +275,31 @@
 /* Tables (size guide, shipping times) */
 .policy-table-wrap {
     overflow-x: auto;
-    margin: 6px 0 22px;
-    border-radius: 16px;
+    margin: 4px 0 14px;
+    border-radius: 12px;
     border: 1px solid rgba(0, 217, 87, 0.18);
     -webkit-overflow-scrolling: touch;
 }
 
 .policy-table {
     width: 100%;
-    min-width: 520px;
+    min-width: 440px;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 12.5px;
 }
 
 .policy-table th,
 .policy-table td {
-    padding: 13px 16px;
+    padding: 8px 12px;
     text-align: left;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     white-space: nowrap;
 }
 
 .policy-table thead th {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
     color: #00ff7a;
     background: rgba(0, 217, 87, 0.08);
@@ -318,25 +319,25 @@
 /* Definition rows (privacy "what we collect") */
 .policy-defs {
     display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 10px 20px;
-    margin: 6px 0 22px;
-    padding: 20px 22px;
-    border-radius: 16px;
+    grid-template-columns: 150px 1fr;
+    gap: 6px 14px;
+    margin: 4px 0 14px;
+    padding: 12px 16px;
+    border-radius: 12px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .policy-defs dt {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: #fff;
     padding-top: 2px;
 }
 
 .policy-defs dd {
-    font-size: 14px;
-    line-height: 1.65;
+    font-size: 12.5px;
+    line-height: 1.55;
     color: rgba(255, 255, 255, 0.68);
     margin: 0;
 }
@@ -344,17 +345,17 @@
 /* Steps (returns process) */
 .policy-steps {
     list-style: none;
-    margin: 6px 0 24px;
+    margin: 4px 0 16px;
     counter-reset: step;
     display: grid;
-    gap: 12px;
+    gap: 8px;
 }
 
 .policy-steps li {
     counter-increment: step;
     position: relative;
-    padding: 16px 18px 16px 62px;
-    border-radius: 16px;
+    padding: 10px 14px 10px 50px;
+    border-radius: 12px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(0, 217, 87, 0.16);
     margin: 0;
@@ -363,20 +364,20 @@
 .policy-steps li::before {
     content: counter(step, decimal-leading-zero);
     position: absolute;
-    left: 18px;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     color: #001d0c;
     background: linear-gradient(135deg, #00ff7a 0%, #00b347 100%);
-    box-shadow: 0 8px 18px rgba(0, 217, 87, 0.35);
+    box-shadow: 0 6px 14px rgba(0, 217, 87, 0.35);
 }
 
 .policy-steps li strong {
@@ -385,19 +386,19 @@
 }
 
 /* ===== FAQ accordion (mirrors contact.css .faq-item) ===== */
-.faq-group { margin-bottom: 40px; }
+.faq-group { margin-bottom: 24px; }
 .faq-group:last-child { margin-bottom: 0; }
 
-.faq-list { display: flex; flex-direction: column; gap: 14px; }
+.faq-list { display: flex; flex-direction: column; gap: 8px; }
 
 .faq-item {
     background: linear-gradient(160deg, rgba(255,255,255,0.04) 0%, rgba(0,60,30,0.16) 100%);
     border: 1px solid rgba(0, 217, 87, 0.18);
-    border-radius: 18px;
+    border-radius: 14px;
     backdrop-filter: blur(14px);
     overflow: hidden;
     transition: border-color 0.4s ease, background 0.4s ease;
-    scroll-margin-top: 110px;
+    scroll-margin-top: 90px;
 }
 
 .faq-item[open] {
@@ -408,23 +409,23 @@
 .faq-item summary {
     cursor: pointer;
     list-style: none;
-    padding: 20px 24px;
+    padding: 12px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    font-size: 16px;
+    gap: 14px;
+    font-size: 14px;
     font-weight: 700;
     color: #fff;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.1px;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 
 .faq-toggle {
     flex-shrink: 0;
     position: relative;
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background: linear-gradient(135deg, #00ff7a 0%, #00b347 100%);
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -438,53 +439,66 @@
     left: 50%;
     transform: translate(-50%, -50%);
 }
-.faq-toggle::before { width: 10px; height: 2px; }
-.faq-toggle::after  { width: 2px; height: 10px; transition: transform 0.4s ease; }
+.faq-toggle::before { width: 8px; height: 2px; }
+.faq-toggle::after  { width: 2px; height: 8px; transition: transform 0.4s ease; }
 .faq-item[open] .faq-toggle { transform: rotate(90deg); }
 .faq-item[open] .faq-toggle::after { transform: translate(-50%, -50%) scaleY(0); }
 
 .faq-item .faq-answer {
-    padding: 0 24px 22px;
+    padding: 0 16px 14px;
 }
 
 .faq-item .faq-answer p {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 12.5px;
+    line-height: 1.6;
     color: rgba(255, 255, 255, 0.72);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 .faq-item .faq-answer p:last-child { margin-bottom: 0; }
-.faq-item .faq-answer ul { margin: 6px 0 10px 20px; }
-.faq-item .faq-answer li { font-size: 14px; margin-bottom: 4px; }
+.faq-item .faq-answer ul { margin: 4px 0 8px 18px; }
+.faq-item .faq-answer li { font-size: 12.5px; margin-bottom: 3px; }
 
 /* ===== Responsive ===== */
 @media (max-width: 1024px) {
-    .policy { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 50px 28px 100px; }
-    .policy-body { padding: 36px 32px; }
+    .policy { grid-template-columns: 190px minmax(0, 1fr); gap: 24px; padding: 30px 22px 56px; }
+    .policy-body { padding: 24px 24px; }
 }
 
 @media (max-width: 860px) {
-    .policy { grid-template-columns: 1fr; gap: 24px; }
+    .policy { grid-template-columns: 1fr; gap: 16px; }
     .policy-side { position: static; }
-    .policy-toc { flex-direction: row; flex-wrap: wrap; gap: 6px; padding: 14px; }
-    .policy-toc-title { width: 100%; margin-bottom: 4px; }
-    .policy-toc a { padding: 8px 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; font-size: 12px; }
-    .policy-toc a:hover, .policy-toc a.is-active { padding-left: 12px; }
+    .policy-toc { flex-direction: row; flex-wrap: wrap; gap: 5px; padding: 10px; }
+    .policy-toc-title { width: 100%; margin-bottom: 2px; }
+    .policy-toc a { padding: 6px 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; font-size: 11px; }
+    .policy-toc a:hover, .policy-toc a.is-active { padding-left: 10px; }
     .policy-help { display: none; }
     .policy-facts { grid-template-columns: 1fr 1fr; }
-    .policy-defs { grid-template-columns: 1fr; gap: 4px 0; }
-    .policy-defs dd { margin-bottom: 12px; }
+    .policy-defs { grid-template-columns: 1fr; gap: 2px 0; }
+    .policy-defs dd { margin-bottom: 8px; }
 }
 
 @media (max-width: 720px) {
-    .policy { padding: 30px 16px 90px; }
-    .policy-body { padding: 26px 20px; border-radius: 22px; }
-    .policy-body section { scroll-margin-top: 20px; }
-    .policy-body h2 { font-size: 21px; }
-    .policy-body p, .policy-body li { font-size: 14px; }
-    .policy-intro { font-size: 15px; }
-    .policy-facts { grid-template-columns: 1fr; }
-    .faq-item summary { padding: 16px 18px; font-size: 15px; }
-    .faq-item .faq-answer { padding: 0 18px 18px; }
-    .policy-steps li { padding-left: 58px; }
+    .policy { padding: 18px 12px 44px; gap: 12px; }
+    .policy-body { padding: 18px 14px; border-radius: 16px; }
+    .policy-body section { scroll-margin-top: 20px; margin-bottom: 22px; }
+    .policy-body h2 { font-size: 16.5px; margin-bottom: 8px; padding-bottom: 6px; }
+    .policy-body h3 { font-size: 13.5px; }
+    .policy-body p, .policy-body li { font-size: 13px; line-height: 1.58; }
+    .policy-intro { font-size: 13.5px; margin-bottom: 16px; }
+    .policy-related { margin-bottom: 14px; }
+    .policy-updated { margin-bottom: 12px; }
+    .policy-facts { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .policy-fact { padding: 10px 10px; }
+    .policy-fact strong { font-size: 14.5px; }
+    .policy-note { padding: 10px 12px; margin: 10px 0 12px; }
+    .policy-note p { font-size: 12px; }
+    .policy-table { font-size: 12px; min-width: 380px; }
+    .policy-table th, .policy-table td { padding: 7px 9px; }
+    .policy-defs { padding: 10px 12px; }
+    .faq-group { margin-bottom: 18px; }
+    .faq-item summary { padding: 11px 13px; font-size: 13.5px; }
+    .faq-item .faq-answer { padding: 0 13px 12px; }
+    .faq-item .faq-answer p, .faq-item .faq-answer li { font-size: 12.5px; }
+    .policy-steps li { padding: 9px 12px 9px 44px; }
+    .policy-steps li::before { left: 10px; width: 24px; height: 24px; }
 }

@@ -414,6 +414,12 @@ found stale, 30 min after `placedAt`.)
   hover (desktop) / auto-cycle every 8s (touch).
 - Responsive throughout; tight mobile layouts with `env(safe-area-inset-bottom)`
   padding on cart/checkout/orders.
+- **Compact sizing (Dec 2026 sitewide pass)**: content containers max out around
+  1000-1100px on desktop (header 1280px), section padding is ~56-72px desktop /
+  32-52px phone, page-hero titles `clamp(28px, 3.8vw, 52px)`, body copy
+  13-14.5px, buttons 38-44px tall. Do not shrink with `zoom` or `transform:
+  scale` — change the real values. Verify phone layouts in a true 390px-wide
+  iframe (headless Chrome's `--window-size=390` is NOT a real phone layout).
 
 ---
 
@@ -611,6 +617,37 @@ helper, so both entry points feed the one real list.
 
 ## 16. Change Log
 
+- **Sitewide size reduction + earlier shop/product work (Dec 2026).**
+  *Shrink:* everything was too large on desktop and phones, so every page was
+  scaled down by editing real CSS values (no zoom/scale hacks). Shared pieces in
+  `styles/base.css`: header (logo 95px → 60px, tighter padding/nav, max-width
+  1280px), footer (marquee, newsletter CTA, columns, wordmark, bottom bar),
+  `.section-tag/.section-title/.section-sub`, `.page-btn`, and `.page-hero`
+  (padding, wordmark, title, subtitle). Per-page files: `cart.css`,
+  `checkout.css`, `orders.css`, `about.css`, `contact.css`, `gallery.css`,
+  `policy.css` (FAQ / privacy / terms / cookies / returns / shipping /
+  size-guide), `home.css` (hero, "Built on the Bricks" bridge banner, statement
+  bento, contact CTA — product-card/Add-button rules in `home.css` are shared
+  with the shop and were intentionally left alone), `product.css` (product
+  detail pages). `contact.css`: `.contact-info` uses `align-content: start` so
+  the Email/Studio/Hours cards hug their content instead of stretching.
+  Checked at 1440px and a true 390px iframe: no horizontal overflow on any
+  page. *Earlier in this pass of work:* added the "Coming soon" **Voltage Anorak
+  Puffer** (`voltage-anorak-puffer` in `scripts/products.js`; `images/653.webp`
+  front, `images/654.webp` AI-generated back view, both background-removed) and
+  its banner, which replaced the shop's mid-grid "Built In Small Batches" banner
+  (markup lives in `<template id="shop-fit-banner-tpl">` in `shop.html`, injected
+  mid-grid by `injectFitBanner` in `scripts/shop.js`); redesigned the shop cards
+  ("streetwear wall" look, no glass boxes); fixed the clipped text / lopsided Add
+  button / curved cards on phones (cause: `overflow:hidden` + 26px radius +
+  `content-visibility:auto` on `.product-glass`, plus leftover
+  `rotate(...) !important` at <=768px); moved the category pills into a
+  collapsed dropdown (`#shop-filter-dropdown`; `.shop-toolbar.filter-open` is
+  raised to z-index 500 only while open); disabled the Add button for sold-out
+  items; compacted the newsletter popup on phones; shrank the product detail
+  page; removed the "Custom fits / cut and sew" claim from `size-guide.html`.
+  Note: `faq.html`, `returns.html`, `terms.html` and `contact.html` still
+  mention custom orders — not changed.
 - **Home page: removed the remaining 3 product carousels (#products, #tops,
   #headwear), kept their headers — home page now has zero product
   carousels.** Follows the same pattern already used for `#bottoms`: each
