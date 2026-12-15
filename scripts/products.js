@@ -358,6 +358,24 @@ const PRODUCTS = {
             Origin: 'Crafted in Lagos',
         },
     },
+    'voltage-anorak-puffer': {
+        id: 'voltage-anorak-puffer',
+        name: 'Voltage Anorak',
+        tag: 'Jacket',
+        category: 'Tops & Hoodies',
+        categoryHash: 'products',
+        price: 65000,
+        image: 'images/653.webp',
+        description:
+            'Quarter-zip anorak puffer in black with a bold neon-yellow colorblock chest panel, the FakeSmile wordmark and crest patch. Insulated, wind-resistant shell, drawcord hem, built for the coldest drops.',
+        details: {
+            Material: 'Insulated ripstop shell, brushed lining',
+            Fit: 'Relaxed, true-to-size',
+            Sizes: 'S / M / L / XL / XXL',
+            Care: 'Spot clean, do not machine wash',
+            Origin: 'Crafted in Lagos',
+        },
+    },
 
     /* ===== STATEMENT SERIES (Front & Back) ===== */
     'onyx-anthem-tee': {
