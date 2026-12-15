@@ -196,63 +196,6 @@
 }
 
 /* ============================================= */
-/* === UN-BOXED PRODUCT CARDS ===================
-   "Remove the boxes, let the wears sit on their
-   own" — strips the glass-card frame (background/
-   border/shadow/blur) so the garment floats directly
-   on the shop page's own dark background, keeping
-   only the ambient green glow underneath it for a
-   little depth. Scoped to .shop-card specifically so
-   the home-page carousels and product-detail related
-   cards (still boxed) are untouched. Front/back hover
-   flip, badges, name, price and Add to Cart all keep
-   working exactly as before — only the frame is gone.
-   ============================================= */
-.shop-card .product-glass {
-    background: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-    /* Deliberately NOT overflow:visible — the badge (top:0) stays fully
-       inside this box either way, and keeping overflow:hidden clips the
-       ambient glow to its own card so it can't bleed down into the grid
-       row below and visually blend with the next product's badge/info. */
-}
-.shop-card .product-glass::before,
-.shop-card .product-glass::after {
-    display: none;
-}
-.shop-card:hover .product-glass {
-    box-shadow: none;
-    border-color: transparent;
-}
-
-.shop-card .product-image-wrap {
-    background: none;
-    border-radius: 0;
-    margin-bottom: 20px;
-}
-.shop-card .product-glow {
-    width: 80%;
-    height: 55%;
-    opacity: 0.6;
-}
-.shop-card:hover .product-glow {
-    opacity: 1;
-}
-
-.shop-card .product-badge {
-    top: 0;
-    right: 4px;
-}
-
-/* Extra breathing room between rows now that there's no card background
-   to visually separate one product from the next. */
-.shop-grid { row-gap: 56px; }
-
-/* ============================================= */
 /* === NEXT DROP BANNER (Coming Soon teaser) ====
    Reuses the .lifestyle-banner/.lifestyle-shell skeleton (see
    lifestyle-banner.css) but recolors every green accent to the neon-yellow
