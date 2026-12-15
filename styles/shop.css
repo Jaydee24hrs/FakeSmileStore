@@ -270,15 +270,18 @@
     background: none;
     border-radius: 0;
     margin-bottom: 20px;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .shop-grid { row-gap: 52px; }
 
-/* Alternating pinned-up tilt, four-wide rhythm so it reads as organic, not random */
-.shop-card:nth-child(4n+1) .product-glass { transform: rotate(-1.1deg); }
-.shop-card:nth-child(4n+2) .product-glass { transform: rotate(0.9deg); }
-.shop-card:nth-child(4n+3) .product-glass { transform: rotate(-0.7deg); }
-.shop-card:nth-child(4n)   .product-glass { transform: rotate(1.2deg); }
-.shop-card:hover .product-glass {
+/* Alternating pinned-up tilt on the PHOTO only — four-wide rhythm so it reads
+   as organic, not random. The name/price/button below stay perfectly level;
+   rotating that text along with the photo read as broken layout, not style. */
+.shop-card:nth-child(4n+1) .product-image-wrap { transform: rotate(-1.1deg); }
+.shop-card:nth-child(4n+2) .product-image-wrap { transform: rotate(0.9deg); }
+.shop-card:nth-child(4n+3) .product-image-wrap { transform: rotate(-0.7deg); }
+.shop-card:nth-child(4n)   .product-image-wrap { transform: rotate(1.2deg); }
+.shop-card:hover .product-image-wrap {
     transform: translateY(-10px) rotate(0deg);
 }
 
