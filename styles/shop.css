@@ -247,6 +247,32 @@
 
 .shop-card { position: relative; }
 
+/* No glass layer — a real flyer is paper, not a glossy UI panel. Strips the
+   glass-card background/border/blur/shimmer so the garment + badge + tape
+   sit directly on the brick wall, with only the ambient glow for depth. */
+.shop-card .product-glass {
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+.shop-card .product-glass::before,
+.shop-card .product-glass::after {
+    display: none;
+}
+.shop-card:hover .product-glass {
+    box-shadow: none;
+    border-color: transparent;
+}
+.shop-card .product-image-wrap {
+    background: none;
+    border-radius: 0;
+    margin-bottom: 20px;
+}
+.shop-grid { row-gap: 52px; }
+
 /* Alternating pinned-up tilt, four-wide rhythm so it reads as organic, not random */
 .shop-card:nth-child(4n+1) .product-glass { transform: rotate(-1.1deg); }
 .shop-card:nth-child(4n+2) .product-glass { transform: rotate(0.9deg); }
