@@ -305,9 +305,23 @@
     pointer-events: none;
     z-index: 0;
 }
-.shop-toolbar, .shop-grid, .shop-empty {
+.shop-grid, .shop-empty {
     position: relative;
     z-index: 1;
+}
+.shop-toolbar {
+    position: relative;
+    z-index: 1;
+}
+/* Only while the filter dropdown is actually open does the toolbar need to
+   out-rank .shop-grid (so the panel doesn't get interleaved with the cards
+   below it) and the fixed "join the movement" drop banner (z-index:480, so
+   the panel isn't clipped by it either). Scoped to .open via JS, not a
+   permanent z-index, so the toolbar doesn't sit over that banner the rest
+   of the time (it would otherwise swallow the banner whenever both are
+   on-screen during normal scrolling). */
+.shop-toolbar.filter-open {
+    z-index: 500;
 }
 
 .shop-card { position: relative; }

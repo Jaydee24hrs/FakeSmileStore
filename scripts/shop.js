@@ -11,6 +11,7 @@
     const sortSelect = document.getElementById('shop-sort');
     const bannerTpl = document.getElementById('shop-fit-banner-tpl');
     const filterDropdown = document.getElementById('shop-filter-dropdown');
+    const filterToolbar = document.getElementById('shop-toolbar');
     const filterTrigger = document.getElementById('shop-filter-trigger');
     const filterTriggerLabel = document.getElementById('shop-filter-trigger-label');
     const filterTriggerCount = document.getElementById('shop-filter-trigger-count');
@@ -167,11 +168,13 @@
     function closeFilterDropdown() {
         if (!filterDropdown) return;
         filterDropdown.classList.remove('open');
+        if (filterToolbar) filterToolbar.classList.remove('filter-open');
         if (filterTrigger) filterTrigger.setAttribute('aria-expanded', 'false');
     }
     function toggleFilterDropdown() {
         if (!filterDropdown) return;
         const nowOpen = filterDropdown.classList.toggle('open');
+        if (filterToolbar) filterToolbar.classList.toggle('filter-open', nowOpen);
         if (filterTrigger) filterTrigger.setAttribute('aria-expanded', String(nowOpen));
     }
     // Keeps the trigger's label/count in sync with whichever .shop-filter is active
