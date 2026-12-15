@@ -266,6 +266,7 @@
 .lifestyle-banner-drop .lifestyle-orb-b { background: radial-gradient(circle, rgba(255, 184, 0, 0.30), transparent 60%); }
 
 .lifestyle-banner-drop .lifestyle-shell {
+    min-height: 500px;
     background:
         linear-gradient(155deg,
             rgba(255, 255, 255, 0.06) 0%,
@@ -374,7 +375,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 50px;
+    padding: 30px;
     filter:
         drop-shadow(0 26px 30px rgba(0, 0, 0, 0.55))
         drop-shadow(0 0 40px rgba(255, 214, 0, 0.30));
@@ -420,13 +421,14 @@
 }
 
 @media (max-width: 980px) {
-    .lifestyle-figure-drop { min-height: 320px; }
-    .lifestyle-figure-drop img { padding: 34px; }
-    .drop-figure-stamp { width: 72px; height: 72px; font-size: 0.56rem; top: 8%; right: 7%; }
+    .lifestyle-banner-drop .lifestyle-shell { min-height: 0; }
+    .lifestyle-figure-drop { min-height: 440px; }
+    .lifestyle-figure-drop img { padding: 20px; }
+    .drop-figure-stamp { width: 72px; height: 72px; font-size: 0.56rem; top: 6%; right: 5%; }
 }
 @media (max-width: 600px) {
-    .lifestyle-figure-drop { min-height: 280px; }
-    .lifestyle-figure-drop img { padding: 24px; }
+    .lifestyle-figure-drop { min-height: 380px; }
+    .lifestyle-figure-drop img { padding: 14px; }
     .drop-figure-wordmark { font-size: clamp(54px, 18vw, 100px); }
 }
 
