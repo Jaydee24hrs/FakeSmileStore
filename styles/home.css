@@ -928,6 +928,7 @@
 .product-add {
     width: 44px;
     height: 44px;
+    flex-shrink: 0;
     border-radius: 50%;
     border: none;
     cursor: pointer;
