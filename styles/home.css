@@ -925,11 +925,16 @@
     color: #fff;
 }
 
+/* Rounded square, not a circle — a tight, symmetric shadow instead of the
+   old directional drop-shadow, which could read as a lopsided/"curved"
+   blob once the glow got bright enough. Matches the tag/sticker language
+   used elsewhere (badges, stamps) rather than inviting scrutiny over
+   whether a circle is perfectly round. */
 .product-add {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
-    border-radius: 50%;
+    border-radius: 12px;
     border: none;
     cursor: pointer;
     background: linear-gradient(135deg, #00ff7a 0%, #00b347 100%);
@@ -937,7 +942,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 16px rgba(0, 217, 87, 0.4);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 3px 10px rgba(0, 217, 87, 0.35);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     position: relative;
     z-index: 10;
@@ -949,7 +954,7 @@
 
 .product-add:hover {
     transform: scale(1.12) rotate(90deg);
-    box-shadow: 0 8px 22px rgba(0, 217, 87, 0.7);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.20) inset, 0 4px 14px rgba(0, 217, 87, 0.55);
 }
 
 .product-add:active {

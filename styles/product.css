@@ -863,23 +863,66 @@
 }
 
 @media (max-width: 540px) {
-    .product-detail { padding: 40px 4% 60px; }
-    .pd-gallery-glass { padding: 16px; border-radius: 22px; }
-    .pd-info-glass { padding: 26px 20px; border-radius: 22px; }
-    .pd-thumbs { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .product-detail { padding: 28px 4% 44px; }
+    .pd-layout { gap: 20px; }
+    .pd-gallery { gap: 14px; }
+    .pd-gallery-glass { padding: 10px; border-radius: 18px; }
+    .pd-badge { top: 14px; left: 14px; padding: 6px 11px; font-size: 0.6rem; }
+    .pd-image-frame { border-radius: 16px; }
+    .pd-image-frame img { padding: 10px; }
+    .pd-thumbs { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pd-thumb { border-radius: 10px; }
+    .pd-thumb img { padding: 5px; }
+
+    .pd-info-glass { padding: 18px 16px; border-radius: 18px; }
+    .pd-tag { font-size: 0.64rem; }
+    .pd-name { font-size: 1.5rem; margin: 8px 0 6px; }
+    .pd-origin-line { font-size: 0.68rem; margin-bottom: 10px; gap: 6px; }
+    .pd-price-row { gap: 10px; margin-bottom: 14px; padding-bottom: 14px; }
+    .pd-price { font-size: 1.3rem; }
+    .pd-shipping { padding: 5px 10px; font-size: 0.62rem; }
+    .pd-desc { font-size: 0.84rem; line-height: 1.55; margin-bottom: 16px; }
+    .pd-sizes { margin-bottom: 16px; }
+    .pd-row-label { font-size: 0.66rem; margin-bottom: 6px; }
+    .pd-size-chip { padding: 7px 12px; font-size: 0.74rem; border-radius: 10px; }
+
+    .pd-meta-list { margin-bottom: 14px; padding: 12px 0; gap: 6px; }
+    .pd-meta-list li { font-size: 0.76rem; }
+    .pd-meta-label { font-size: 0.64rem; }
+    .pd-trust { gap: 10px; font-size: 0.64rem; }
+
     .pd-actions {
+        gap: 8px;
+        margin-bottom: 16px;
         flex-direction: column;
-    }
-    .pd-add-btn {
-        order: 2;
-        width: 100%;
     }
     .pd-qty {
         order: 1;
         align-self: flex-start;
+        padding: 4px;
+        border-radius: 12px;
     }
-    .pd-wish { order: 3; align-self: flex-start; }
-    .pd-tab { padding: 10px 14px; font-size: 0.7rem; }
-    .pd-related { margin-top: 70px; }
-    .pd-related-title { margin-top: 8px; }
+    .pd-qty-btn { width: 30px; height: 30px; border-radius: 8px; }
+    .pd-qty-value { font-size: 0.88rem; min-width: 24px; }
+    .pd-add-btn {
+        order: 2;
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        font-size: 0.74rem;
+        letter-spacing: 0.12em;
+    }
+    .pd-wish { order: 3; align-self: flex-start; width: 44px; height: 44px; border-radius: 12px; }
+
+    .pd-tabs { margin-top: 40px; }
+    .pd-tabs-bar { padding-bottom: 14px; gap: 6px; }
+    .pd-tab { padding: 8px 12px; font-size: 0.64rem; }
+    .pd-tab-panels { padding-top: 20px; }
+    .pd-tab-panel { font-size: 0.84rem; line-height: 1.6; }
+    .pd-feature-list li { font-size: 0.82rem; }
+
+    .pd-related { margin-top: 40px; }
+    .pd-related-head { margin-bottom: 22px; }
+    .pd-related-title { margin-top: 6px; }
+    .pd-related-info { padding: 12px 14px 14px; }
 }
