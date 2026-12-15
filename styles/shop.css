@@ -198,10 +198,10 @@
 /* ============================================= */
 /* === CARD DETAIL MATCH (reference mockup) =====
    Badge reads top-LEFT (not the sitewide default
-   top-right), and unavailable items (sold out / coming
-   soon) keep full-colour photos and a fully bright Add
-   button — only the badge communicates status, nothing
-   is dimmed/greyed out. Scoped to the shop grid only.
+   top-right). Photos stay full-colour even when
+   unavailable — only the badge + the (correctly
+   dimmed, non-clickable) Add button communicate
+   status. Scoped to the shop grid only.
    ============================================= */
 .shop-card .product-badge {
     left: 14px;
@@ -211,14 +211,92 @@
 .shop-card.coming-soon .product-image-wrap img {
     filter: none;
 }
-.shop-card .product-add:disabled,
-.shop-card .product-add[disabled],
-.shop-card .product-add.is-disabled {
-    opacity: 1;
-    filter: none;
-}
 .shop-card .fb-hint {
     display: none;
+}
+
+/* ============================================= */
+/* === STREETWEAR WALL (shop grid redesign) =====
+   Grounded in FakeSmile's own vocabulary rather than
+   generic streetwear tropes: the brick texture and
+   paint-drip logo already used sitewide. Cards sit
+   tilted and taped up like flyers wheatpasted to a
+   brick wall, straightening and lifting off the wall
+   on hover; badges get a small paint-drip tail, like
+   a hand-stamped ink mark echoing the FakeSmile logo.
+   ============================================= */
+.shop-section {
+    position: relative;
+}
+.shop-section::before {
+    content: '';
+    position: absolute;
+    inset: -40px 0 0;
+    background: url('../images/brick-bg.webp') center/640px auto repeat;
+    opacity: 0.09;
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 85%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 85%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+.shop-toolbar, .shop-grid, .shop-empty {
+    position: relative;
+    z-index: 1;
+}
+
+.shop-card { position: relative; }
+
+/* Alternating pinned-up tilt, four-wide rhythm so it reads as organic, not random */
+.shop-card:nth-child(4n+1) .product-glass { transform: rotate(-1.1deg); }
+.shop-card:nth-child(4n+2) .product-glass { transform: rotate(0.9deg); }
+.shop-card:nth-child(4n+3) .product-glass { transform: rotate(-0.7deg); }
+.shop-card:nth-child(4n)   .product-glass { transform: rotate(1.2deg); }
+.shop-card:hover .product-glass {
+    transform: translateY(-10px) rotate(0deg);
+}
+
+/* A strip of tape holding each "flyer" to the wall, opposite the badge corner */
+.shop-card::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 20px;
+    width: 52px;
+    height: 20px;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transform: rotate(-7deg);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    z-index: 6;
+    pointer-events: none;
+}
+.shop-card:nth-child(even)::before { transform: rotate(6deg); }
+
+/* Paint-drip tail under each badge, echoing the logo's drip */
+.shop-card .product-badge {
+    transform: rotate(-4deg);
+}
+.shop-card .product-badge::before,
+.shop-card .product-badge::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    border-radius: 0 0 3px 3px;
+}
+.shop-card .product-badge::before {
+    left: 10px;
+    bottom: -6px;
+    width: 5px;
+    height: 9px;
+    opacity: 0.55;
+}
+.shop-card .product-badge::after {
+    left: 20px;
+    bottom: -4px;
+    width: 4px;
+    height: 6px;
+    opacity: 0.4;
 }
 
 /* ============================================= */
@@ -463,6 +541,11 @@
 /* Phones (also where the app-shell bottom bar takes over): 2-up grid. */
 @media (max-width: 768px) {
     .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    /* Tighter columns read messy at a full tilt — settle for a gentler lean */
+    .shop-card .product-glass { transform: rotate(-0.5deg) !important; }
+    .shop-card:nth-child(even) .product-glass { transform: rotate(0.5deg) !important; }
+    .shop-card:hover .product-glass { transform: translateY(-6px) rotate(0deg) !important; }
+    .shop-card::before { width: 40px; height: 16px; top: 4px; right: 14px; }
 }
 
 @media (max-width: 540px) {
