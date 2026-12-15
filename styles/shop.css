@@ -196,6 +196,32 @@
 }
 
 /* ============================================= */
+/* === CARD DETAIL MATCH (reference mockup) =====
+   Badge reads top-LEFT (not the sitewide default
+   top-right), and unavailable items (sold out / coming
+   soon) keep full-colour photos and a fully bright Add
+   button — only the badge communicates status, nothing
+   is dimmed/greyed out. Scoped to the shop grid only.
+   ============================================= */
+.shop-card .product-badge {
+    left: 14px;
+    right: auto;
+}
+.shop-card.sold-out .product-image-wrap img,
+.shop-card.coming-soon .product-image-wrap img {
+    filter: none;
+}
+.shop-card .product-add:disabled,
+.shop-card .product-add[disabled],
+.shop-card .product-add.is-disabled {
+    opacity: 1;
+    filter: none;
+}
+.shop-card .fb-hint {
+    display: none;
+}
+
+/* ============================================= */
 /* === NEXT DROP BANNER (Coming Soon teaser) ====
    Reuses the .lifestyle-banner/.lifestyle-shell skeleton (see
    lifestyle-banner.css) but recolors every green accent to the neon-yellow
