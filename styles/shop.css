@@ -29,11 +29,76 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* ===== Filter pills ===== */
+/* ===== Filter dropdown: closed by default, opens on trigger click ===== */
+.shop-filter-dropdown {
+    position: relative;
+}
+.shop-filter-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 10px 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00d957 0%, #00ff7a 100%);
+    border: none;
+    color: #0a1f15;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 22px rgba(0, 217, 87, 0.30);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.shop-filter-trigger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 217, 87, 0.40);
+}
+.shop-filter-trigger #shop-filter-trigger-count {
+    background: rgba(10, 31, 21, 0.22);
+    color: rgba(10, 31, 21, 0.70);
+}
+.shop-filter-chevron {
+    transition: transform 0.3s ease;
+}
+.shop-filter-dropdown.open .shop-filter-chevron {
+    transform: rotate(180deg);
+}
+
 .shop-filters {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 20;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 6px;
+    min-width: 250px;
+    max-width: calc(100vw - 40px);
+    padding: 12px;
+    border-radius: 18px;
+    background: #0c0c0b;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+.shop-filter-dropdown.open .shop-filters {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+.shop-filters .shop-filter {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
 }
 .shop-filter {
     display: inline-flex;
@@ -559,8 +624,7 @@
     .shop-meta {
         justify-content: space-between;
     }
-    /* Constrain the wrapping filter row to the viewport so pills wrap
-       instead of overflowing off-screen. */
+    /* Full-width dropdown panel once the toolbar stacks vertically. */
     .shop-filters { width: 100%; min-width: 0; }
     /* Tablets keep a full 3-up grid — 2-up only kicks in on phones (<=768).
        column-gap only: row-gap stays generous so the next row's badge/tape

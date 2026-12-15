@@ -10,6 +10,10 @@
     const resultCount = document.getElementById('shop-result-count');
     const sortSelect = document.getElementById('shop-sort');
     const bannerTpl = document.getElementById('shop-fit-banner-tpl');
+    const filterDropdown = document.getElementById('shop-filter-dropdown');
+    const filterTrigger = document.getElementById('shop-filter-trigger');
+    const filterTriggerLabel = document.getElementById('shop-filter-trigger-label');
+    const filterTriggerCount = document.getElementById('shop-filter-trigger-count');
 
     if (!grid || typeof PRODUCTS === 'undefined') return;
 
@@ -159,12 +163,47 @@
         });
     }
 
+    // ===== Filter dropdown: closed by default, opens on trigger click =====
+    function closeFilterDropdown() {
+        if (!filterDropdown) return;
+        filterDropdown.classList.remove('open');
+        if (filterTrigger) filterTrigger.setAttribute('aria-expanded', 'false');
+    }
+    function toggleFilterDropdown() {
+        if (!filterDropdown) return;
+        const nowOpen = filterDropdown.classList.toggle('open');
+        if (filterTrigger) filterTrigger.setAttribute('aria-expanded', String(nowOpen));
+    }
+    // Keeps the trigger's label/count in sync with whichever .shop-filter is active
+    function syncFilterTrigger() {
+        const active = Array.from(filterButtons).find((b) => b.classList.contains('active'));
+        if (!active) return;
+        const label = active.querySelector('span');
+        const count = active.querySelector('.shop-filter-count');
+        if (filterTriggerLabel && label) filterTriggerLabel.textContent = label.textContent;
+        if (filterTriggerCount && count) filterTriggerCount.textContent = count.textContent;
+    }
+    if (filterTrigger) {
+        filterTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFilterDropdown();
+        });
+    }
+    document.addEventListener('click', (e) => {
+        if (filterDropdown && !filterDropdown.contains(e.target)) closeFilterDropdown();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeFilterDropdown();
+    });
+
     // ===== Filter clicks =====
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
             currentFilter = btn.dataset.filter;
             filterButtons.forEach((b) => b.classList.remove('active'));
             btn.classList.add('active');
+            syncFilterTrigger();
+            closeFilterDropdown();
             render();
             // Smooth-scroll up so the user sees the new grid from the top
             const top = grid.getBoundingClientRect().top + window.scrollY - 110;
@@ -185,6 +224,7 @@
         emptyResetBtn.addEventListener('click', () => {
             currentFilter = 'all';
             filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+            syncFilterTrigger();
             render();
         });
     }
@@ -238,5 +278,6 @@
 
     // First render
     updateCounts();
+    syncFilterTrigger();
     render();
 })();
