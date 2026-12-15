@@ -326,9 +326,8 @@
 
 .shop-card { position: relative; }
 
-/* No glass layer — a real flyer is paper, not a glossy UI panel. Strips the
-   glass-card background/border/blur/shimmer so the garment + badge + tape
-   sit directly on the brick wall, with only the ambient glow for depth. */
+/* No glass layer — the product sits directly on the brick wall, with only the
+   ambient glow for depth. */
 .shop-card .product-glass {
     background: none;
     backdrop-filter: none;
@@ -336,6 +335,12 @@
     border: none;
     box-shadow: none;
     padding: 0;
+    /* The base glass card is overflow:hidden with a 26px radius. With the glass
+       gone and zero padding, that rounded clip was cutting into the Add button
+       sitting in the bottom-right corner (the lopsided "curved" button), so the
+       clip goes too — nothing here needs clipping any more. */
+    overflow: visible;
+    border-radius: 0;
 }
 .shop-card .product-glass::before,
 .shop-card .product-glass::after {
@@ -351,39 +356,34 @@
     margin-bottom: 20px;
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.shop-grid { row-gap: 52px; }
-
-/* Alternating pinned-up tilt on the PHOTO only — four-wide rhythm so it reads
-   as organic, not random. The name/price/button below stay perfectly level;
-   rotating that text along with the photo read as broken layout, not style. */
-.shop-card:nth-child(4n+1) .product-image-wrap { transform: rotate(-1.1deg); }
-.shop-card:nth-child(4n+2) .product-image-wrap { transform: rotate(0.9deg); }
-.shop-card:nth-child(4n+3) .product-image-wrap { transform: rotate(-0.7deg); }
-.shop-card:nth-child(4n)   .product-image-wrap { transform: rotate(1.2deg); }
 .shop-card:hover .product-image-wrap {
-    transform: translateY(-10px) rotate(0deg);
+    transform: translateY(-8px);
 }
+/* Floor glow that fades out on its own instead of being sliced off by the
+   photo box's edge (which showed as a hard, curved line under each garment). */
+.shop-card .product-glow {
+    bottom: 0;
+    height: 38%;
+    width: 80%;
+    filter: none;
+    background: radial-gradient(closest-side at 50% 70%, rgba(0, 217, 87, 0.30), transparent);
+    opacity: 0.9;
+}
+/* The grid cards use content-visibility, which clips anything painted at or past
+   the card's edge: that was shaving the first letter off the text ("H" of HOODIE,
+   "C" of Cloud) on the left and flattening the Add button on the right. Inset the
+   text block so nothing touches the edge. */
+.shop-card .product-info { padding: 0 6px 10px; }
+.shop-card .product-meta { padding-right: 6px; }
+.shop-grid { row-gap: 44px; }
 
-/* A strip of tape holding each "flyer" to the wall, opposite the badge corner */
-.shop-card::before {
-    content: '';
-    position: absolute;
-    top: 6px;
-    right: 20px;
-    width: 52px;
-    height: 20px;
-    background: linear-gradient(100deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    transform: rotate(-7deg);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-    z-index: 6;
-    pointer-events: none;
-}
-.shop-card:nth-child(even)::before { transform: rotate(6deg); }
+/* Straight grid, no tilt or tape: the rotated photos and the tape strips read
+   as misalignment (and the tape collided with wide badges like COMING SOON on
+   phones), so alignment is exact by construction. */
 
 /* Paint-drip tail under each badge, echoing the logo's drip */
 .shop-card .product-badge {
-    transform: rotate(-4deg);
+    transform: rotate(-3deg);
 }
 .shop-card .product-badge::before,
 .shop-card .product-badge::after {
@@ -577,14 +577,21 @@
 
 @media (max-width: 980px) {
     .lifestyle-banner-drop .lifestyle-shell { min-height: 0; }
-    .lifestyle-figure-drop { min-height: 440px; }
-    .lifestyle-figure-drop img { padding: 20px; }
-    .drop-figure-stamp { width: 72px; height: 72px; font-size: 0.56rem; top: 6%; right: 5%; }
+    .lifestyle-figure-drop { min-height: 340px; }
+    .lifestyle-figure-drop img { padding: 14px; }
+    .drop-figure-stamp { width: 64px; height: 64px; font-size: 0.5rem; top: 6%; right: 5%; }
 }
 @media (max-width: 600px) {
-    .lifestyle-figure-drop { min-height: 380px; }
-    .lifestyle-figure-drop img { padding: 14px; }
-    .drop-figure-wordmark { font-size: clamp(54px, 18vw, 100px); }
+    .lifestyle-figure-drop { min-height: 230px; }
+    .lifestyle-figure-drop img { padding: 8px; }
+    .drop-figure-stamp { width: 54px; height: 54px; font-size: 0.44rem; }
+    .drop-figure-wordmark { font-size: clamp(44px, 16vw, 84px); }
+    .lifestyle-banner-drop .lifestyle-content { padding: 20px 18px 14px; }
+    .lifestyle-banner-drop .lifestyle-title { font-size: 1.15rem; margin-bottom: 8px; }
+    .lifestyle-banner-drop .lifestyle-sub { font-size: 0.76rem; line-height: 1.45; margin-bottom: 12px; }
+    .lifestyle-banner-drop .lifestyle-tag { margin-bottom: 10px; font-size: 0.56rem; padding: 5px 11px; }
+    .lifestyle-banner-drop .lifestyle-cta,
+    .lifestyle-banner-drop .lifestyle-cta-ghost { padding: 9px 16px; font-size: 0.6rem; }
 }
 
 /* ============================================= */
@@ -647,26 +654,32 @@
     .shop-filter { padding: 9px 14px; font-size: 0.66rem; }
 }
 
-/* Phones (also where the app-shell bottom bar takes over): 2-up grid. */
+/* Phones (also where the app-shell bottom bar takes over): 2-up grid, with the
+   whole card scaled down — a shorter photo box, smaller type, a smaller Add
+   button — so a phone screen shows far more product per scroll. */
 @media (max-width: 768px) {
-    .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 44px; }
-    /* Tighter columns read messy at a full tilt — settle for a gentler lean */
-    .shop-card .product-glass { transform: rotate(-0.5deg) !important; }
-    .shop-card:nth-child(even) .product-glass { transform: rotate(0.5deg) !important; }
-    .shop-card:hover .product-glass { transform: translateY(-6px) rotate(0deg) !important; }
-    .shop-card::before { width: 40px; height: 16px; top: 4px; right: 14px; }
+    .page-hero-shop { min-height: 0; }
+    .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; row-gap: 26px; }
+    .shop-card .product-image-wrap { aspect-ratio: 1 / 1; margin-bottom: 6px; }
+    .shop-card .product-badge { top: 4px; left: 4px; font-size: 9px; padding: 4px 8px; letter-spacing: 1px; }
+    .shop-card .product-badge::before { left: 8px; bottom: -5px; width: 4px; height: 7px; }
+    .shop-card .product-badge::after { left: 16px; bottom: -3px; width: 3px; height: 5px; }
+    .shop-card .product-tag { font-size: 9px; letter-spacing: 1.5px; margin-bottom: 3px; }
+    .shop-card .product-name { font-size: 14px; line-height: 1.2; margin-bottom: 8px; }
+    .shop-card .product-price { font-size: 13px; }
+    .shop-card .product-add { width: 34px; height: 34px; border-radius: 10px; }
+    .shop-card .product-meta { gap: 6px; padding-right: 4px; }
+    .shop-card .product-info { padding: 0 4px 6px; }
+    .shop-card:hover .product-image-wrap { transform: none; }
 }
 
 @media (max-width: 540px) {
-    .shop-section { padding: 40px 4% 70px; }
-    .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 40px; }
-    .shop-toolbar { margin-bottom: 26px; }
+    .shop-section { padding: 26px 4% 56px; }
+    .shop-grid { column-gap: 12px; row-gap: 22px; }
+    .shop-toolbar { margin-bottom: 18px; padding-bottom: 12px; gap: 10px; }
     .shop-filters { gap: 6px; }
     .shop-filter { padding: 8px 12px; font-size: 0.62rem; letter-spacing: 0.10em; }
     .shop-filter-count { min-width: 18px; font-size: 0.56rem; padding: 1px 5px; }
+    .shop-filter-trigger { padding: 8px 14px 8px 16px; font-size: 0.64rem; }
     .shop-result strong { font-size: 0.86rem; }
-}
-
-@media (max-width: 380px) {
-    .shop-grid { grid-template-columns: 1fr; }
 }
