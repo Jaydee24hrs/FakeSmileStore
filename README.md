@@ -617,6 +617,10 @@ helper, so both entry points feed the one real list.
 
 ## 16. Change Log
 
+- **Voltage Anorak is front view only (Dec 2026).** The AI-generated back view
+  was removed at the owner's request: `backImage` dropped from
+  `voltage-anorak-puffer` in `scripts/products.js`, pages rebuilt, and
+  `images/654.webp` deleted. (Older entries below that mention it are history.)
 - **"Two cities" brand artwork added in two places (Dec 2026).** (1) Home page,
   directly under the hero: `.city-poster` section (`index.html`, styles at the
   end of `home.css`) with film-strip edges, "Shop the drop" and "View full

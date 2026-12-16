@@ -366,7 +366,6 @@ const PRODUCTS = {
         categoryHash: 'products',
         price: 65000,
         image: 'images/653.webp',
-        backImage: 'images/654.webp',
         description:
             'Quarter-zip anorak puffer in black with a bold neon-yellow colorblock chest panel, the FakeSmile wordmark and crest patch. Insulated, wind-resistant shell, drawcord hem, built for the coldest drops.',
         details: {
