@@ -1819,6 +1819,11 @@ button.bento-card { appearance: none; }
     animation: bridgeFigureFloat 7s ease-in-out infinite;
 }
 
+/* two-column desktop: keep the model the size it was in the old centre column */
+@media (min-width: 1101px) {
+    .bridge-img { max-width: 92%; }
+}
+
 @keyframes bridgeFigureFloat {
     0%, 100% { transform: translateX(-50%) translateY(0); }
     50%      { transform: translateX(-50%) translateY(-14px); }
