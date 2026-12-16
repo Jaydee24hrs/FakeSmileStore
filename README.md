@@ -617,6 +617,16 @@ helper, so both entry points feed the one real list.
 
 ## 16. Change Log
 
+- **"Two cities" brand artwork added in two places (Dec 2026).** (1) Home page,
+  directly under the hero: `.city-poster` section (`index.html`, styles at the
+  end of `home.css`) with film-strip edges, "Shop the drop" and "View full
+  poster". (2) About page, between the story and the pillars: `.about-billboard`
+  (`about.css`), framed and lamp-lit like a street billboard. Both open a
+  full-screen viewer with tap-to-zoom: add `data-art-zoom="<image>"` to any
+  element (`artworkViewer` in `scripts/base.js`, `.art-dialog` in `base.css`).
+  Images: `images/art/two-cities.webp` (1280w) and `-720.webp`. **Artwork typos
+  to fix at source:** "#LONDON STREEWEAR" (streetwear) and "STAY SRONG"
+  (strong) on the black tee; replace both files when a corrected version exists.
 - **Photo "lookbook wall" behind every page banner (Dec 2026).** All inner-page
   `.page-hero` banners (not the home hero) now show slanted strips of our own
   fashion photos, greyscale-multiplied over brand green so the green gradient

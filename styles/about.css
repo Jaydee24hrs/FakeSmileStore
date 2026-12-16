@@ -504,3 +504,93 @@
     .final-title { font-size: 22px; }
     .final-sub { font-size: 13px; margin-bottom: 16px; }
 }
+
+/* ===== BILLBOARD — brand artwork lit like a Lagos street billboard ===== */
+.about-billboard {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 16px 40px;
+    text-align: center;
+}
+
+/* three lamps on arms above the board, each throwing a cone of light */
+.billboard-lamps {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 26px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 2;
+    pointer-events: none;
+}
+.billboard-lamps span {
+    position: relative;
+    width: 34px;
+    height: 12px;
+    border-radius: 14px 14px 3px 3px;
+    background: linear-gradient(180deg, #3a3f3c, #121513);
+}
+.billboard-lamps span::before {   /* arm */
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 3px;
+    height: 16px;
+    margin-left: -1.5px;
+    background: #2b302d;
+}
+.billboard-lamps span::after {    /* light cone */
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 190px;
+    height: 170px;
+    margin-left: -95px;
+    background: linear-gradient(180deg, rgba(255, 246, 200, 0.24), rgba(255, 246, 200, 0));
+    clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+    mix-blend-mode: screen;
+}
+
+.billboard-frame {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(160deg, #2d3430, #101311);
+    cursor: zoom-in;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 60px rgba(0, 217, 87, 0.18);
+}
+.billboard-frame img { display: block; width: 100%; height: auto; border-radius: 4px; }
+
+.billboard-posts {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 16%;
+}
+.billboard-posts span {
+    width: 14px;
+    height: 46px;
+    background: linear-gradient(90deg, #111412, #2d3430 50%, #111412);
+}
+
+.billboard-cap {
+    margin-top: 16px;
+    font-size: clamp(16px, 2.2vw, 22px);
+    font-weight: 700;
+    color: #fff;
+}
+
+@media (max-width: 720px) {
+    .about-billboard { padding: 40px 14px 28px; }
+    .billboard-lamps { top: 18px; }
+    .billboard-lamps span { width: 24px; height: 9px; }
+    .billboard-lamps span::before { height: 10px; }
+    .billboard-lamps span::after { width: 100px; height: 90px; margin-left: -50px; }
+    .billboard-frame { padding: 6px; }
+    .billboard-posts span { width: 9px; height: 28px; }
+}

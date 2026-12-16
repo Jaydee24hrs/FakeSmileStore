@@ -798,3 +798,34 @@ if (header) {
     const bg = hero.querySelector('.page-hero-bg');
     hero.insertBefore(wall, bg ? bg.nextSibling : hero.firstChild);
 })();
+
+/* ==============================================================
+   ARTWORK VIEWER — any element with data-art-zoom="<image>" opens that
+   image full screen; tap the picture again to zoom in and pan around.
+   ============================================================== */
+(function artworkViewer() {
+    const triggers = document.querySelectorAll('[data-art-zoom]');
+    if (!triggers.length || typeof HTMLDialogElement === 'undefined') return;
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'art-dialog';
+    dialog.setAttribute('aria-label', 'Artwork viewer');
+    dialog.innerHTML = '<button type="button" class="art-dialog-close" aria-label="Close">&times;</button>' +
+        '<div class="art-dialog-scroll"><img alt=""></div>';
+    document.body.appendChild(dialog);
+    const img = dialog.querySelector('img');
+
+    triggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            img.src = trigger.dataset.artZoom;
+            img.alt = trigger.dataset.artAlt || '';
+            dialog.classList.remove('is-zoomed');
+            dialog.showModal();
+        });
+    });
+
+    dialog.addEventListener('click', (e) => {
+        if (e.target === img) dialog.classList.toggle('is-zoomed');
+        else dialog.close();
+    });
+})();

@@ -2583,3 +2583,87 @@ button.bento-card { appearance: none; }
     .contact-cta-btn, .contact-cta-btn-ghost { justify-content: center; }
 }
 
+/* ===== TWO CITIES POSTER (brand artwork, under the hero) ===== */
+.city-poster {
+    position: relative;
+    background:
+        radial-gradient(900px 500px at 28% 45%, rgba(0, 217, 87, 0.16), transparent 65%),
+        linear-gradient(180deg, #050505, #07140d 50%, #050505);
+    overflow: hidden;
+}
+
+/* film-strip edges, echoing the strips inside the artwork */
+.city-reel {
+    height: 24px;
+    background-color: #000;
+    background-image: linear-gradient(90deg, transparent 9px, rgba(255, 255, 255, 0.82) 9px, rgba(255, 255, 255, 0.82) 23px, transparent 23px);
+    background-size: 32px 11px;
+    background-position: 0 50%;
+    background-repeat: repeat-x;
+    animation: cityReel 3s linear infinite;
+}
+.city-reel-reverse { animation-direction: reverse; }
+@keyframes cityReel { to { background-position: 32px 50%; } }
+
+.city-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 32px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 44px;
+    align-items: center;
+}
+
+.city-art {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 6px solid #fff;
+    border-radius: 12px;
+    background: #fff;
+    cursor: zoom-in;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(0, 217, 87, 0.22);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.city-art:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 70px rgba(0, 217, 87, 0.34);
+}
+.city-art img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+.city-copy h2 {
+    font-size: clamp(26px, 3.4vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: #fff;
+    margin-bottom: 14px;
+}
+.city-copy h2 span { display: block; }
+.city-copy p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 380px;
+    margin-bottom: 22px;
+}
+.city-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.city-actions button { font-family: inherit; cursor: pointer; }
+
+@media (max-width: 860px) {
+    .city-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 32px 16px 36px;
+        text-align: center;
+    }
+    .city-art { border-width: 4px; }
+    .city-copy p { margin-left: auto; margin-right: auto; }
+    .city-actions { justify-content: center; }
+    .city-reel { height: 18px; background-size: 24px 8px; }
+    @keyframes cityReel { to { background-position: 24px 50%; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .city-reel { animation: none; }
+}
