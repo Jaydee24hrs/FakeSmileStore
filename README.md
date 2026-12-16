@@ -617,6 +617,15 @@ helper, so both entry points feed the one real list.
 
 ## 16. Change Log
 
+- **Home "Built on the Bricks" block: removed the three numbered feature cards
+  (Dec 2026).** At the owner's request the 01/02/03 list (`.bridge-features`,
+  `.feature-num`, `.bridge-right` — markup and CSS) is gone. "Shop Bottoms"
+  moved next to "Shop Tops" (`.bridge-actions`); the desktop layout is now two
+  columns (text | model). Both buttons pointed at home sections that no longer
+  exist, so they now open `shop.html?cat=Tops%20%26%20Hoodies` and
+  `shop.html?cat=Joggers`. **Still dead:** other `#products` / `#bottoms` /
+  `index.html#tops` links on the home page (lifestyle "Shop Now", bento cards,
+  "Browse The Drop", footer).
 - **Voltage Anorak is front view only (Dec 2026).** The AI-generated back view
   was removed at the owner's request: `backImage` dropped from
   `voltage-anorak-puffer` in `scripts/products.js`, pages rebuilt, and
