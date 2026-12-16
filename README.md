@@ -1029,7 +1029,7 @@ helper, so both entry points feed the one real list.
   the synced home carousels; `addToCart` also hard-blocks them). Orders/emails store
   the marked NGN so records stay consistent. *(Prices are a best-guess for review —
   adjust `CATALOG_PRICE_BY_TAG` or individual products.)*
-- Hooked up real **social links** site-wide (Instagram `@trendsbyfakeasmile`, TikTok,
+- Hooked up real **social links** site-wide (Instagram `@trendsbyfakesmile`, TikTok,
   WhatsApp) — replacing the `#` placeholders in every page footer and the contact
   page's community block. Dropped the unused X/Twitter and YouTube icons (no handles).
 - Temporarily **hid 4 tees** (Olive Anthem, Onyx Stack, Storm Anthem, Mist Stack) —
