@@ -262,7 +262,9 @@ const cartAmountEl = document.querySelector('.cart-amount');
 
 function readCart() {
     try {
-        return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        const items = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        // Discontinued lines (bucket hats) must not stay buyable from an old cart.
+        return items.filter((i) => !String((i && i.id) || '').includes('bucket-hat'));
     } catch (_) { return []; }
 }
 

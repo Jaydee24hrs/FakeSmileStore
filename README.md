@@ -617,6 +617,17 @@ helper, so both entry points feed the one real list.
 
 ## 16. Change Log
 
+- **Bucket hats discontinued (Dec 2026).** Removed `sunshine-`, `midnight-`,
+  `stone-` and `crimson-bucket-hat` from `scripts/products.js` and deleted their
+  product pages (the build script does not delete stale pages; do it by hand
+  when removing a product). Catalog is 38 items; Headwear is the two caps.
+  `readCart()` in `base.js` drops bucket hats left in saved carts. The product
+  photos (`images/62.webp`, `61.webp`, `596.webp`, `650.webp`) are kept in case
+  the line returns.
+- **New social accounts (Dec 2026).** Instagram
+  `https://www.instagram.com/trendsbyfakesmile`, TikTok
+  `https://www.tiktok.com/@fakesmile.ldn`, replaced on every page and in the
+  `product.html` template. The contact email is unchanged.
 - **Home "Built on the Bricks" block: removed the three numbered feature cards
   (Dec 2026).** At the owner's request the 01/02/03 list (`.bridge-features`,
   `.feature-num`, `.bridge-right` — markup and CSS) is gone. "Shop Bottoms"
