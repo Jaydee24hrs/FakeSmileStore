@@ -752,3 +752,49 @@ if (header) {
         setTimeout(() => buildBanner({ name: user.name, email: user.email, source: 'signin' }), 500);
     });
 })();
+
+/* ==============================================================
+   PAGE HERO LOOKBOOK — slanted strips of our own fashion photos behind the
+   banner on every inner page, tinted into the brand green (styles in
+   base.css). To change which shots a page shows, edit SETS below; the
+   photos are small crops in images/hero/ (names = gallery IMG numbers).
+   ============================================================== */
+(function heroLookbook() {
+    const hero = document.querySelector('.page-hero');
+    const me = document.currentScript && document.currentScript.src;
+    if (!hero || !me || hero.querySelector('.page-hero-lookbook')) return;
+
+    const SETS = {
+        shop:     ['6417', '6422', '6423', '6434', '6414', '6440', '6431', '6427'],
+        about:    ['6424', '6427', '6423', '6418', '6432', '6443', '6422', '6413'],
+        contact:  ['6414', '6413', '6424', '6434', '6428', '6440', '6417', '6431'],
+        cart:     ['6440', '6434', '6423', '6414', '6417', '6424', '6432', '6422'],
+        checkout: ['6443', '6422', '6417', '6424', '6434', '6413', '6431', '6432'],
+        orders:   ['6432', '6423', '6428', '6414', '6440', '6434', '6418', '6427'],
+        product:  ['6424', '6422', '6440', '6431', '6434', '6417', '6423', '6414'],
+        other:    ['6431', '6434', '6424', '6440', '6422', '6417', '6427', '6423']
+    };
+    const path = window.location.pathname;
+    const page = path.indexOf('/products/') !== -1
+        ? 'product'
+        : path.split('/').pop().replace('.html', '');
+    const count = window.innerWidth <= 720 ? 4 : window.innerWidth <= 1400 ? 6 : 8;
+
+    const wall = document.createElement('div');
+    wall.className = 'page-hero-lookbook';
+    wall.setAttribute('aria-hidden', 'true');
+    (SETS[page] || SETS.other).slice(0, count).forEach((id, i) => {
+        const strip = document.createElement('span');
+        strip.className = 'page-hero-look';
+        strip.style.setProperty('--i', i);
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        img.src = new URL('../images/hero/' + id + '.webp', me).href;
+        strip.appendChild(img);
+        wall.appendChild(strip);
+    });
+
+    const bg = hero.querySelector('.page-hero-bg');
+    hero.insertBefore(wall, bg ? bg.nextSibling : hero.firstChild);
+})();

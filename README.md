@@ -617,6 +617,15 @@ helper, so both entry points feed the one real list.
 
 ## 16. Change Log
 
+- **Photo "lookbook wall" behind every page banner (Dec 2026).** All inner-page
+  `.page-hero` banners (not the home hero) now show slanted strips of our own
+  fashion photos, greyscale-multiplied over brand green so the green gradient
+  look stays; strong at the edges, faint behind the headline. `scripts/base.js`
+  (`heroLookbook`) injects the markup, styles are in `styles/base.css` (`PAGE
+  HERO LOOKBOOK`). **To change which photos a page shows, edit `SETS` in
+  `base.js`.** Photos are 360x540 crops in `images/hero/` (file name = gallery
+  `IMG_` number); add a new one there before referencing it. Strips: 8 on wide
+  screens, 6 up to 1400px, 4 on phones (only those are downloaded).
 - **Home page on phones (<=720px): hero no longer full-screen + tidier "Built on
   the Bricks" banner (Dec 2026).** `styles/home.css`: `.hero-section` drops its
   `min-height: 100vh` on phones (`min-height: 0`, 28px bottom padding), so the
