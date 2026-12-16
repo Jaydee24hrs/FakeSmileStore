@@ -134,7 +134,7 @@
     const crumbName = document.getElementById('crumb-name');
     if (crumbCat) {
         crumbCat.textContent = product.category;
-        crumbCat.href = fsUrl('index.html#' + (product.categoryHash || 'products'));
+        crumbCat.href = fsUrl('shop.html?cat=' + encodeURIComponent(product.category));
     }
     if (crumbName) crumbName.textContent = `${product.name} ${product.tag}`;
     const heroAccent = document.getElementById('hero-title-accent');

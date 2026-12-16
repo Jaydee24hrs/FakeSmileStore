@@ -1645,19 +1645,19 @@ button.bento-card { appearance: none; }
 .bridge-content {
     position: relative;
     z-index: 3;
-    max-width: 960px;
+    max-width: 1100px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr minmax(300px, 1.1fr);
+    grid-template-columns: 1fr minmax(300px, 1.1fr) 1fr;
     gap: 34px;
     align-items: center;
 }
 
-.bridge-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
 /* ===== Side text ===== */
 .bridge-side { position: relative; }
 .bridge-left { text-align: left; }
+.bridge-right { text-align: left; }
+
 .bridge-tag {
     display: inline-flex;
     align-items: center;
@@ -1789,6 +1789,63 @@ button.bento-card { appearance: none; }
 }
 
 /* Right side features list */
+.bridge-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.bridge-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.04) 0%,
+        rgba(0, 60, 30, 0.18) 100%);
+    border: 1px solid rgba(0, 217, 87, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+}
+
+.bridge-features li:hover {
+    transform: translateX(6px);
+    border-color: rgba(0, 217, 87, 0.4);
+    background: linear-gradient(135deg,
+        rgba(0, 217, 87, 0.08) 0%,
+        rgba(0, 60, 30, 0.3) 100%);
+}
+
+.feature-num {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #001d0c;
+    background: linear-gradient(135deg, #00ff7a 0%, #00b347 100%);
+    padding: 5px 8px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 217, 87, 0.4);
+}
+
+.bridge-features h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+    letter-spacing: 0.2px;
+}
+
+.bridge-features p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.55);
+}
+
 /* ===== Center figure ===== */
 .bridge-figure {
     position: relative;
@@ -1817,11 +1874,6 @@ button.bento-card { appearance: none; }
             mask-image: linear-gradient(to bottom, #000 82%, transparent 97%);
     z-index: 4;
     animation: bridgeFigureFloat 7s ease-in-out infinite;
-}
-
-/* two-column desktop: keep the model the size it was in the old centre column */
-@media (min-width: 1101px) {
-    .bridge-img { max-width: 92%; }
 }
 
 @keyframes bridgeFigureFloat {
@@ -1971,7 +2023,7 @@ button.bento-card { appearance: none; }
 /* ===== Responsive ===== */
 @media (max-width: 1100px) {
     .bridge-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 40px;
     }
     .bridge-figure {
@@ -1989,6 +2041,8 @@ button.bento-card { appearance: none; }
         grid-template-columns: 1fr;
         gap: 24px;
     }
+    .bridge-features { gap: 10px; }
+    .bridge-features li { padding: 11px 12px; }
     .bridge-figure { height: 320px; margin-bottom: 14px; }
     .bridge-img { bottom: -30px; height: calc(100% + 90px); }
     /* Both chips sit on ONE line at the bottom of the figure, equal margins,

@@ -617,6 +617,13 @@ helper, so both entry points feed the one real list.
 
 ## 16. Change Log
 
+- **Dead home-section links fixed sitewide (Dec 2026).** Footers, breadcrumbs
+  and home page buttons/tiles still pointed at `index.html#products`, `#tops`,
+  `#bottoms`, `#headwear`, sections that no longer exist. They now go to
+  `shop.html`, with `?cat=<category name, URL-encoded>` where there is a matching
+  category (`shop.js` reads `cat`). Product breadcrumbs are generated in
+  `tools/build-products.js` and `scripts/product.js`. **Don't link to home page
+  sections; link to the shop.**
 - **Bucket hats discontinued (Dec 2026).** Removed `sunshine-`, `midnight-`,
   `stone-` and `crimson-bucket-hat` from `scripts/products.js` and deleted their
   product pages (the build script does not delete stale pages; do it by hand
@@ -628,15 +635,10 @@ helper, so both entry points feed the one real list.
   `https://www.instagram.com/trendsbyfakesmile`, TikTok
   `https://www.tiktok.com/@fakesmile.ldn`, replaced on every page and in the
   `product.html` template. The contact email is unchanged.
-- **Home "Built on the Bricks" block: removed the three numbered feature cards
-  (Dec 2026).** At the owner's request the 01/02/03 list (`.bridge-features`,
-  `.feature-num`, `.bridge-right` — markup and CSS) is gone. "Shop Bottoms"
-  moved next to "Shop Tops" (`.bridge-actions`); the desktop layout is now two
-  columns (text | model). Both buttons pointed at home sections that no longer
-  exist, so they now open `shop.html?cat=Tops%20%26%20Hoodies` and
-  `shop.html?cat=Joggers`. **Still dead:** other `#products` / `#bottoms` /
-  `index.html#tops` links on the home page (lifestyle "Shop Now", bento cards,
-  "Browse The Drop", footer).
+- **Home "Built on the Bricks" block has two feature cards (Dec 2026).** Only
+  "Made For Motion" was to be removed (all three were briefly taken out by
+  mistake). "Premium Cotton" (01) and "Worldwide Drop" (02) remain, in the
+  original three-column layout.
 - **Voltage Anorak is front view only (Dec 2026).** The AI-generated back view
   was removed at the owner's request: `backImage` dropped from
   `voltage-anorak-puffer` in `scripts/products.js`, pages rebuilt, and

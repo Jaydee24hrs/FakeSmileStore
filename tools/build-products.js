@@ -211,8 +211,8 @@ function renderProduct(p) {
     // Hero
     h = replaceOnce(h, 'data-text="DROP" id="product-wordmark">DROP</div>',
         'data-text="' + esc(p.name.toUpperCase()) + '" id="product-wordmark">' + esc(p.name.toUpperCase()) + '</div>', 'wordmark');
-    h = replaceOnce(h, '<a href="index.html#products" id="crumb-cat">Shop</a>',
-        '<a href="index.html#' + esc(p.categoryHash || 'products') + '" id="crumb-cat">' + esc(p.category) + '</a>', 'crumb-cat');
+    h = replaceOnce(h, '<a href="shop.html" id="crumb-cat">Shop</a>',
+        '<a href="shop.html?cat=' + encodeURIComponent(p.category) + '" id="crumb-cat">' + esc(p.category) + '</a>', 'crumb-cat');
     h = replaceOnce(h, '<span id="crumb-name">Product</span>', '<span id="crumb-name">' + esc(fullName) + '</span>', 'crumb-name');
     h = replaceOnce(h, '<span class="accent-italic" id="hero-title-accent">Drop</span>',
         '<span class="accent-italic" id="hero-title-accent">' + esc(p.tag) + '</span>', 'hero-title-accent');
