@@ -617,6 +617,18 @@ helper, so both entry points feed the one real list.
 
 ## 16. Change Log
 
+- **Home page on phones (<=720px): hero no longer full-screen + tidier "Built on
+  the Bricks" banner (Dec 2026).** `styles/home.css`: `.hero-section` drops its
+  `min-height: 100vh` on phones (`min-height: 0`, 28px bottom padding), so the
+  hero ends right under "View Products" instead of leaving a big empty photo
+  area. In the bridge banner (`.bridge-banner`) the top padding is 96px so the
+  model's head has room; the two floating chips (`.bridge-chip-top` "Crafted in
+  Lagos", `.bridge-chip-bottom` "Online · Always") are placed on one line at the
+  bottom of the figure with equal edge margins and their `chipFloat` bobbing
+  animation is turned off (the two bobbed out of sync and looked misaligned);
+  the model image (`.bridge-img`) no longer extends far below its box so it
+  doesn't bleed into the "Drop 02, Live" text underneath. Desktop/tablet
+  layouts are unchanged.
 - **Sitewide size reduction + earlier shop/product work (Dec 2026).**
   *Shrink:* everything was too large on desktop and phones, so every page was
   scaled down by editing real CSS values (no zoom/scale hacks). Shared pieces in
