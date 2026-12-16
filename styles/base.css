@@ -1174,28 +1174,37 @@ html, body {
     display: flex;
     overflow: hidden;
     pointer-events: none;
-    opacity: 0.6;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.85) 16%, rgba(0,0,0,0.2) 36%, rgba(0,0,0,0.2) 64%, rgba(0,0,0,0.85) 84%, #000 100%);
-            mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.85) 16%, rgba(0,0,0,0.2) 36%, rgba(0,0,0,0.2) 64%, rgba(0,0,0,0.85) 84%, #000 100%);
+    opacity: 0.88;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 18%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.45) 64%, #000 82%, #000 100%);
+            mask-image: linear-gradient(90deg, #000 0%, #000 18%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.45) 64%, #000 82%, #000 100%);
 }
 
-/* top and bottom fade back into the page */
-.page-hero-lookbook::after {
+/* Sits above the photos (below the wordmark and text): a soft shadow behind
+   the headline for readability, and a long fade so the banner melts into the
+   page with no hard edge at the bottom. */
+.page-hero::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg,
-        rgba(5, 5, 5, 0.7) 0%,
-        rgba(5, 5, 5, 0) 34%,
-        rgba(5, 20, 12, 0.15) 66%,
-        #050505 100%);
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg,
+            rgba(5, 5, 5, 0.45) 0%,
+            rgba(5, 5, 5, 0) 28%,
+            rgba(5, 5, 5, 0) 46%,
+            rgba(5, 5, 5, 0.35) 62%,
+            rgba(5, 5, 5, 0.72) 76%,
+            rgba(5, 5, 5, 0.93) 89%,
+            #050505 100%),
+        radial-gradient(ellipse 42% 58% at 50% 56%, rgba(3, 14, 8, 0.55), transparent 75%);
 }
 
 .page-hero-look {
     flex: 1 1 0;
     min-width: 0;
     margin-right: -20px;
-    background: #22d473;
+    background: #3bf08d;
     clip-path: polygon(26px 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
     animation: heroLookIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: calc(var(--i) * 70ms);
@@ -1207,7 +1216,7 @@ html, body {
     height: 100%;
     object-fit: cover;
     object-position: 50% 24%;
-    filter: grayscale(1) contrast(1.15) brightness(1.05);
+    filter: grayscale(1) contrast(1.18) brightness(1.22);
     mix-blend-mode: multiply;
 }
 
@@ -1222,9 +1231,9 @@ html, body {
 @media (max-width: 720px) {
     .page-hero-lookbook {
         inset: 0 -14px;
-        opacity: 0.5;
-        -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.4) 70%, #000 100%);
-                mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0.4) 70%, #000 100%);
+        opacity: 0.85;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.68) 32%, rgba(0,0,0,0.68) 68%, #000 100%);
+                mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.68) 32%, rgba(0,0,0,0.68) 68%, #000 100%);
     }
     .page-hero-look {
         margin-right: -10px;

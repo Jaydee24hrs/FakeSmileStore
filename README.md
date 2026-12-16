@@ -626,6 +626,8 @@ helper, so both entry points feed the one real list.
   `base.js`.** Photos are 360x540 crops in `images/hero/` (file name = gallery
   `IMG_` number); add a new one there before referencing it. Strips: 8 on wide
   screens, 6 up to 1400px, 4 on phones (only those are downloaded).
+  Photo strength is the `opacity` / `mask-image` on `.page-hero-lookbook`; the
+  long fade into the page (no hard bottom edge) is `.page-hero::after`.
 - **Home page on phones (<=720px): hero no longer full-screen + tidier "Built on
   the Bricks" banner (Dec 2026).** `styles/home.css`: `.hero-section` drops its
   `min-height: 100vh` on phones (`min-height: 0`, 28px bottom padding), so the
